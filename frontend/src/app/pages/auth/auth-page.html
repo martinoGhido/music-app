@@ -1,0 +1,44 @@
+<main class="auth">
+  <div class="card auth-card">
+    <h1 class="brand">♪ Music App</h1>
+    <h2>{{ isRegister() ? 'Crea un account' : 'Accedi' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        Username
+        <input formControlName="username" autocomplete="username" />
+      </label>
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="hint">Da 3 a 50 caratteri.</small>
+      }
+
+      <label>
+        Password
+        <input
+          type="password"
+          formControlName="password"
+          [attr.autocomplete]="isRegister() ? 'new-password' : 'current-password'"
+        />
+      </label>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="hint">Almeno 8 caratteri.</small>
+      }
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" class="primary" [disabled]="busy()">
+        {{ busy() ? 'Attendi…' : isRegister() ? 'Registrati' : 'Accedi' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      @if (isRegister()) {
+        Hai già un account? <a routerLink="/login">Accedi</a>
+      } @else {
+        Non hai un account? <a routerLink="/register">Registrati</a>
+      }
+    </p>
+  </div>
+</main>

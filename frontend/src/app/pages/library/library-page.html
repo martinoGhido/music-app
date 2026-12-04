@@ -1,0 +1,75 @@
+<header class="topbar">
+  <span class="brand">♪ Music App</span>
+  <span class="spacer"></span>
+  <span class="muted">Ciao, <strong>{{ auth.user()?.username }}</strong></span>
+  <button class="ghost" (click)="logout()">Esci</button>
+</header>
+
+<main class="library">
+  <section class="card">
+    <h2>Carica un brano</h2>
+    <form class="upload" (ngSubmit)="upload()">
+      <label class="file">
+        <input #fileInput type="file" accept=".mp3,audio/mpeg" (change)="onFileChange($event)" />
+        <span>{{ selectedFile()?.name ?? 'Scegli un file .mp3' }}</span>
+      </label>
+      <input name="title" [(ngModel)]="title" placeholder="Titolo (facoltativo)" maxlength="200" />
+      <input name="artist" [(ngModel)]="artist" placeholder="Artista (facoltativo)" maxlength="200" />
+      <button type="submit" class="primary" [disabled]="!selectedFile() || uploadProgress() !== null">
+        {{ uploadProgress() !== null ? 'Caricamento ' + uploadProgress() + '%' : 'Carica' }}
+      </button>
+    </form>
+    @if (uploadProgress() !== null) {
+      <progress max="100" [value]="uploadProgress()"></progress>
+    }
+    @if (uploadError()) {
+      <p class="error" role="alert">{{ uploadError() }}</p>
+    }
+    <small class="muted">Se lasci vuoti titolo e artista vengono letti dai tag del file.</small>
+  </section>
+
+  <section class="card">
+    <h2>La tua musica</h2>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    @if (loading()) {
+      <p class="muted">Caricamento…</p>
+    } @else {
+      <ul class="tracks">
+        @for (track of tracks(); track track.id) {
+          <li [class.active]="track.id === currentId()">
+            <button
+              class="play"
+              (click)="play(track)"
+              [attr.aria-label]="'Riproduci ' + track.title"
+            >
+              {{ track.id === currentId() && playing() ? '❚❚' : '▶' }}
+            </button>
+            <div class="info">
+              <strong>{{ track.title }}</strong>
+              <span class="muted">{{ track.artist ?? 'Artista sconosciuto' }}</span>
+            </div>
+            <span class="muted meta">{{ formatDuration(track.durationSec) }}</span>
+            <span class="muted meta">{{ formatSize(track.sizeBytes) }}</span>
+            <button class="ghost danger" (click)="remove(track)" [attr.aria-label]="'Elimina ' + track.title">
+              ✕
+            </button>
+          </li>
+        } @empty {
+          <li class="empty muted">Nessun brano. Caricane uno qui sopra.</li>
+        }
+      </ul>
+    }
+  </section>
+</main>
+
+<footer class="player-bar" [class.hidden]="!current()">
+  <button class="ghost" (click)="skip(-1)" aria-label="Brano precedente">⏮</button>
+  <button class="ghost" (click)="skip(1)" aria-label="Brano successivo">⏭</button>
+  <div class="now-playing">
+    <strong>{{ current()?.title }}</strong>
+    <span class="muted">{{ current()?.artist }}</span>
+  </div>
+  <audio #player controls preload="metadata" (ended)="onEnded()" (play)="playing.set(true)" (pause)="playing.set(false)"></audio>
+</footer>

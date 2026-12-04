@@ -1,0 +1,150 @@
+:root {
+  --bg: #0f1115;
+  --surface: #181b22;
+  --surface-2: #222632;
+  --border: #2d3240;
+  --text: #e8eaf0;
+  --muted: #9aa1b2;
+  --accent: #1db954;
+  --accent-hover: #1ed760;
+  --danger: #ef5b5b;
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2 { margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.error { color: var(--danger); margin: 0.5rem 0; }
+.hint { color: var(--muted); margin-top: -0.5rem; }
+.brand { font-weight: 700; color: var(--accent); font-size: 1.25rem; }
+.hidden { display: none !important; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.55rem 1.2rem;
+  background: var(--surface-2);
+  color: var(--text);
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #0b0d10; font-weight: 600; }
+button.primary:not(:disabled):hover { background: var(--accent-hover); }
+button.ghost { background: transparent; border-color: var(--border); }
+button.ghost:hover { background: var(--surface-2); }
+button.danger { color: var(--danger); }
+
+/* Login / registrazione */
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.auth-card { width: 100%; max-width: 380px; }
+.auth-card form { display: flex; flex-direction: column; gap: 1rem; }
+.switch { margin: 1.25rem 0 0; text-align: center; color: var(--muted); }
+
+/* Libreria */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.spacer { flex: 1; }
+
+.library {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.upload { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+.file { position: relative; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file span {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.file:hover span { border-color: var(--accent); }
+progress { width: 100%; accent-color: var(--accent); }
+
+.tracks { list-style: none; margin: 0; padding: 0; }
+.tracks li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 8px;
+}
+.tracks li:hover { background: var(--surface-2); }
+.tracks li.active strong { color: var(--accent); }
+.tracks li.empty { justify-content: center; padding: 2rem; }
+.tracks .info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tracks .info > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tracks .meta { font-size: 0.85rem; min-width: 4rem; text-align: right; }
+.play { width: 2.4rem; height: 2.4rem; padding: 0; border-radius: 50%; }
+
+.player-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.now-playing { display: flex; flex-direction: column; min-width: 0; width: 14rem; }
+.now-playing > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-bar audio { flex: 1; }
+
+@media (max-width: 700px) {
+  .upload { grid-template-columns: 1fr; }
+  .tracks .meta:last-of-type { display: none; }
+  .player-bar { flex-wrap: wrap; }
+  .now-playing { width: auto; flex: 1; }
+  .player-bar audio { flex-basis: 100%; }
+}
